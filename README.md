@@ -1,14 +1,14 @@
 # Google AI Overview Scraper
 
-[![Google AI Overview Scraper by cloro](https://github.com/cloro-dev/google-ai-overview-scraper/blob/main/aioverview-scraper-hero-image.png)](https://cloro.dev/ai-overview/?utm_source=github)
+[![Google AI Overview Scraper by cloro](https://github.com/cloro-dev/google-ai-overview-scraper/blob/main/aioverview-scraper-hero-image.png)](https://cloro.com/ai-overview/?utm_source=github)
 
-[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.dev/)
+[![cloro](https://img.shields.io/badge/Powered%20by-cloro-blue?style=for-the-badge)](https://cloro.com/)
 
-The [Google AI Overview scraper](https://cloro.dev/ai-overview/?utm_source=github) by cloro is an API that extracts Google AI Overview content and its citations as structured JSON: the answer text and markdown, every cited source with position, label and description, and the organic results alongside it for comparison. You run no browser, no proxies and no HTML parser.
+The [Google AI Overview scraper](https://cloro.com/ai-overview/?utm_source=github) by cloro is an API that extracts Google AI Overview content and its citations as structured JSON: the answer text and markdown, every cited source with position, label and description, and the organic results alongside it for comparison. You run no browser, no proxies and no HTML parser.
 
 ## How do you scrape Google AI Overview?
 
-1. Get an API key at [cloro.dev](https://cloro.dev/?utm_source=github&utm_medium=readme).
+1. Get an API key at [cloro.com](https://cloro.com/?utm_source=github&utm_medium=readme).
 2. POST a query to `https://api.cloro.dev/v1/monitor/google`.
 3. Read the parsed fields from the JSON response.
 
@@ -43,7 +43,7 @@ curl -X POST https://api.cloro.dev/v1/monitor/google \
   -d '{"query": "what is a serp api", "country": "US", "include": {"aioverview": {"markdown": true}}}'
 ```
 
-Node.js and async/webhook examples are in the [endpoint documentation](https://cloro.dev/docs/api-reference/endpoint/monitor-google).
+Node.js and async/webhook examples are in the [endpoint documentation](https://cloro.com/docs/api-reference/endpoint/monitor-google).
 
 ### Request parameters
 
@@ -85,11 +85,11 @@ Node.js and async/webhook examples are in the [endpoint documentation](https://c
 2. **`aioverview.sources`**: every cited URL with position, label and description. This is the field that matters for GEO work.
 3. **`organicResults`**: returned in the same response, so you can measure the gap between ranking and citation on the same query.
 
-Full field-level schemas are in the [AI Overview reference](https://cloro.dev/docs/api-reference/endpoint/google/ai-overview).
+Full field-level schemas are in the [AI Overview reference](https://cloro.com/docs/api-reference/endpoint/google/ai-overview).
 
 ## How do you extract Google AI Overview at scale, by keyword and location?
 
-Send each keyword as an async task, up to 500 in one [batch request](https://cloro.dev/docs/api-reference/endpoint/create-batch-tasks), and take the results on a webhook. cloro runs them up to your plan's concurrency limit and makes up to 5 attempts on each. You do not run proxies yourself: each request routes through region-specific infrastructure for the `country` you set. For one keyword in one city, add `location`:
+Send each keyword as an async task, up to 500 in one [batch request](https://cloro.com/docs/api-reference/endpoint/create-batch-tasks), and take the results on a webhook. cloro runs them up to your plan's concurrency limit and makes up to 5 attempts on each. You do not run proxies yourself: each request routes through region-specific infrastructure for the `country` you set. For one keyword in one city, add `location`:
 
 ```json
 {"query": "best serp api", "country": "US", "location": "New York,New York,United States", "include": {"aioverview": {"markdown": true}}}
@@ -106,11 +106,11 @@ Send each keyword as an async task, up to 500 in one [batch request](https://clo
 
 ### How is AI Overview different from AI Mode?
 
-Different content systems on the same SERP. Measured across 1.3 million AI Mode citations, the two cite the same URLs only 13.7% of the time. Use the [AI Mode scraper](https://cloro.dev/ai-mode/) for that surface.
+Different content systems on the same SERP. Measured across 1.3 million AI Mode citations, the two cite the same URLs only 13.7% of the time. Use the [AI Mode scraper](https://cloro.com/ai-mode/) for that surface.
 
 ### Does an AI Overview appear on every query?
 
-No, and the rate varies sharply by intent rather than averaging out. Commercial and question-shaped queries trigger it far more often than navigational ones, and `GET /v1/countries?model=aioverview` lists the countries where Google offers it. When Google shows none, including in a country it doesn't serve, the response is a 200 with no `aioverview` key, and the [AI Overview add-on](https://cloro.dev/docs/guides/providers#google-search-multi-page-pricing) is still charged.
+No, and the rate varies sharply by intent rather than averaging out. Commercial and question-shaped queries trigger it far more often than navigational ones, and `GET /v1/countries?model=aioverview` lists the countries where Google offers it. When Google shows none, including in a country it doesn't serve, the response is a 200 with no `aioverview` key, and the [AI Overview add-on](https://cloro.com/docs/guides/providers#google-search-multi-page-pricing) is still charged.
 
 ### Can I get AI Overviews inside People Also Ask?
 
@@ -122,13 +122,13 @@ Overviews are not deterministic, and a parser miss looks the same as an absent O
 
 ## Learn more
 
-- **Endpoint reference:** [cloro.dev/docs](https://cloro.dev/docs/api-reference/endpoint/google/ai-overview)
-- **Product page:** [cloro.dev/ai-overview](https://cloro.dev/ai-overview/)
+- **Endpoint reference:** [cloro.com/docs](https://cloro.com/docs/api-reference/endpoint/google/ai-overview)
+- **Product page:** [cloro.com/ai-overview](https://cloro.com/ai-overview/)
 
 ## Other cloro scrapers
 
-[AI Mode](https://cloro.dev/ai-mode/) · [Bing AI Mode](https://cloro.dev/bing-ai-mode/) · [Bing Search](https://cloro.dev/bing-search-api/) · [ChatGPT](https://cloro.dev/chatgpt/) · [Gemini](https://cloro.dev/gemini/) · [Google Search](https://cloro.dev/google-search/) · [Google News](https://cloro.dev/google-news/) · [Meta AI](https://cloro.dev/meta-ai/)
+[AI Mode](https://cloro.com/ai-mode/) · [Bing AI Mode](https://cloro.com/bing-ai-mode/) · [Bing Search](https://cloro.com/bing-search-api/) · [ChatGPT](https://cloro.com/chatgpt/) · [Gemini](https://cloro.com/gemini/) · [Google Search](https://cloro.com/google-search/) · [Google News](https://cloro.com/google-news/) · [Meta AI](https://cloro.com/meta-ai/)
 
 ## Contact us
 
-Questions or support: [ask the docs AI assistant](https://cloro.dev/docs/?assistant).
+Questions or support: [ask the docs AI assistant](https://cloro.com/docs/?assistant).
